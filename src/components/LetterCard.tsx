@@ -14,7 +14,7 @@ interface LetterCardProps {
   english: LetterSide;
 }
 
-const LETTER_TEMPLATE_IMAGE = '/assets/aistudio/image_89cf3148.png';
+const LETTER_TEMPLATE_IMAGE = `${import.meta.env.BASE_URL}assets/aistudio/image_89cf3148.png`;
 
 function LetterPaperFace({
   side,

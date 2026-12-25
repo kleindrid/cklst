@@ -445,7 +445,7 @@ export const STORY: SingleStory = {
                 sender: 'canna',
                 direction: 'received',
                 text: 'i need euros',
-                imageSrc: '/assets/aistudio/image_1de77f08.png',
+                imageSrc: `${import.meta.env.BASE_URL}assets/aistudio/image_1de77f08.png`,
                 imageAlt: 'Cat holding out an empty wallet',
               },
               {
@@ -2080,7 +2080,7 @@ export const STORY: SingleStory = {
           },
           {
             type: 'drawing',
-            src: '/assets/aistudio/desenho__1__a3f853c9.png',
+            src: `${import.meta.env.BASE_URL}assets/aistudio/desenho__1__a3f853c9.png`,
             alt: 'Hand-drawn fox sketch with vertical Korean note',
           },
           {
