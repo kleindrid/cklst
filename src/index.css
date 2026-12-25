@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-base: #f5f2eb;
+    --paper-deep: #ece7dc;
+    --ink-prose: #191a1e;
+    --ink-muted: #65635d;
+    --ink-blue-deep: #1d3c6a;
+    --ink-blue-mid: #4a76a8;
+    --ink-blue-mist: #8bb2d9;
+  }
+
+  html {
+    background-color: var(--paper-base);
+    color: var(--ink-prose);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper-base);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(74, 118, 168, 0.18);
+    color: #15171c;
+  }
+}
+
+/* Font helpers for prose and multi-script ink calligraphy */
+.font-reading {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-ink-kr-brush {
+  font-family: 'East Sea Dokdo', 'Nanum Brush Script', cursive;
+}
+
+.font-ink-kr-pen {
+  font-family: 'Nanum Brush Script', cursive;
+}
+
+.font-ink-sv {
+  font-family: 'Caveat', cursive;
+}
+
+.font-ink-fr {
+  font-family: 'La Belle Aurore', cursive;
+}
+
+/* Tactile cold-press cotton & hanji paper texture layers */
+.paper-grain-coarse {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f7f4ec' surfaceScale='1.85'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)' opacity='0.52'/%3E%3C/svg%3E");
+  background-size: 320px 320px;
+}
+
+.paper-fibers {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fibers'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.04 0.35' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.37  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fibers)'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+}
+
+.paper-specks {
+  background-image:
+    radial-gradient(circle at 18% 27%, rgba(110, 98, 82, 0.14) 0.65px, transparent 1px),
+    radial-gradient(circle at 73% 14%, rgba(88, 82, 74, 0.11) 0.55px, transparent 1px),
+    radial-gradient(circle at 41% 66%, rgba(120, 108, 92, 0.12) 0.75px, transparent 1.1px),
+    radial-gradient(circle at 86% 79%, rgba(92, 86, 78, 0.1) 0.6px, transparent 1px),
+    radial-gradient(circle at 29% 88%, rgba(105, 95, 80, 0.11) 0.5px, transparent 1px);
+  background-size: 210px 210px;
+}
+
+.paper-vignette {
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 45%,
+    transparent 52%,
+    rgba(218, 210, 195, 0.28) 88%,
+    rgba(198, 189, 173, 0.42) 100%
+  );
+}
+
+/* Soft viewport reading focus edge inspired by minimalist reading pages */
+.reading-edge-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 242, 235, 0.96) 0%,
+    rgba(245, 242, 235, 0.68) 45%,
+    rgba(245, 242, 235, 0) 100%
+  );
+}
+
+.reading-edge-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(245, 242, 235, 0.95) 0%,
+    rgba(245, 242, 235, 0.55) 45%,
+    rgba(245, 242, 235, 0) 100%
+  );
+}
+
+/* 3D Flippable Letter Card helpers */
+.letter-perspective {
+  perspective: 1600px;
+}
+
+.letter-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.letter-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.letter-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.letter-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .letter-inner {
+    transition-duration: 0.01ms;
+  }
+}
